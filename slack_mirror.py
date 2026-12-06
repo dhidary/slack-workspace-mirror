@@ -1400,6 +1400,8 @@ def watch(mirrors: list[Mirror], source: Any, app_token: str, interval: float) -
         LOG.info("Stopping")
     finally:
         client.close()
+        # Closing the socket alone leaves the SDK receive loop waiting.
+        client.current_session_state.terminated = True
         client.current_session_runner.shutdown()
 
 
